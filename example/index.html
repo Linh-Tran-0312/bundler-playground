@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Bundler Demo</title>
+  <!-- CSS module: loaded in dev only; our bundler does not bundle CSS. See callout below. -->
+  <link rel="stylesheet" href="src/styles.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-size: 2.5em;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 1.1em;
+    }
+
+    .demo-section {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .demo-section h2 {
+      color: #333;
+      margin-bottom: 15px;
+      font-size: 1.3em;
+    }
+
+    .result {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid #667eea;
+      margin-top: 10px;
+      font-family: 'Courier New', monospace;
+    }
+
+    .button {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .button:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .info {
+      background: #e7f3ff;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid #2196F3;
+      margin-top: 20px;
+    }
+
+    .info strong {
+      color: #2196F3;
+    }
+
+    #output {
+      min-height: 50px;
+    }
+
+    .emoji {
+      font-size: 1.2em;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1><span class="emoji">📦</span>Simple Bundler Demo</h1>
+    <p class="subtitle">A minimal JavaScript bundler built from scratch</p>
+
+    <div class="demo-section">
+      <h2>Module System Demo</h2>
+      <p>Our bundler resolved dependencies and created a working module system!</p>
+      <div id="output" class="result">
+        Loading...
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <h2>Interactive Demo</h2>
+      <button id="calculateBtn" class="button">Calculate 10 + 5</button>
+      <button id="greetBtn" class="button">Show Greeting</button>
+      <button id="infoBtn" class="button">Bundle Info</button>
+      <div id="interactiveOutput" class="result" style="margin-top: 15px;">
+        Click a button to see the result
+      </div>
+    </div>
+
+    <div class="demo-section css-module-demo">
+      <h2>🎨 CSS Module (styles.css)</h2>
+      <p>This section is styled by <code>src/styles.css</code>, linked in the HTML. <strong>Our bundler does not bundle CSS.</strong> If you add <code>import './styles.css'</code> in <code>index.js</code> and run <code>npm run build</code>, the build fails (the bundler only parses JavaScript).</p>
+      <p style="margin-top: 12px;"><strong>Why Webpack?</strong> Tools like Webpack bundle CSS by <strong>converting it to JavaScript</strong> during the build—e.g. a JS module that injects a <code>&lt;style&gt;</code> tag at runtime—so CSS becomes part of the same dependency graph as your JS.</p>
+    </div>
+
+    <div class="info">
+      <strong>How it works:</strong>
+      <ul style="margin-top: 10px; margin-left: 20px;">
+        <li>Entry point: <code>src/index.js</code></li>
+        <li>Dependencies: <code>utils.js</code> and <code>math.js</code></li>
+        <li>Output: <code>dist/bundle.js</code></li>
+        <li>Our bundler resolved imports and created a custom module system</li>
+        <li>CSS is <em>not</em> bundled—linked in HTML for dev only; <code>npm run preview</code> won’t include it</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Load our bundled JavaScript -->
+  <script src="src/index.js" type="module"></script>
+</body>
+</html>
